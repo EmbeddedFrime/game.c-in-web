@@ -86,27 +86,3 @@ export default class Motor extends Game {
         );
     }
 }
-
-
-// /* ================= Module Emscripten ================= */
-// // DOIT exister AVANT le chargement de main.js
-// var Module = {
-//     onMotor: onMotor,
-//     onGame: onGame,
-//     onDebutJeu: onDebutJeu,
-//     onFinJeu: onFinJeu,
-//     onDecompte: onDecompte
-// };
-
-
-// // ---- 2. ENTRÉE : xterm -> C ----
-// term.onData((data) => {
-//     if (shellMode) return shellInput(data);                 // faux shell
-//     if (typeof Module._push_key !== 'function') return;     // wasm pas encore prêt
-//     for (const byte of encoder.encode(data)) {
-//         Module._push_key(byte === 13 ? 10 : byte);
-//     }
-// });
-
-// term.focus();
-

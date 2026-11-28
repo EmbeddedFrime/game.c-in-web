@@ -16,6 +16,10 @@ export class XTerminal {
         this.resize()
     }
 
+    #setupResize(container) {
+        new ResizeObserver(() => this.resize()).observe(container);
+    }
+
     /**
      * Event handler for keyboard interaction
      */
@@ -64,6 +68,7 @@ export class XTerminal {
         
         this.#setupAddons(container);
         this.#setupKeyboard();
+        this.#setupResize(container);
         this.#term.focus();
     }
 

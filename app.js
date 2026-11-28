@@ -27,18 +27,16 @@ async function launchGame(gameDir) {
 /* ---------------- event handler ---------------- */
 function onGameExit() {
     xterm.setGame(null);
-    activeGame = null;
     xterm.write('\x1b[0m\n\x1b[90m[Session terminée : recharge la page (F5) pour rejouer]\x1b[0m\n');
 }
 
-window.addEventListener('resize', () => xterm.resize());
 
 
 /* ---------------- Démarrage ---------------- */
 await document.fonts.ready;                                // attend la police avant d'écrire
 
 xterm.write('\x1b[1;36muser@Omega /game\x1b[0m\n\n');
-launchGame('./game/motor');
+launchGame('./game/motorGame');
 
 
 

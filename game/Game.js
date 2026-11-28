@@ -39,6 +39,11 @@ export class Game {
      * quitte, et appelle onExit
      */
     stop() {
-        this.#instance?._push_key(3);
+        try {
+            this.#instance?._push_key(3);   
+        } catch (e) {
+            if (e?.name !== 'ExitStatus') throw e
+        }
+        this._cleanup();           
     }
 }
